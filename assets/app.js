@@ -111,8 +111,8 @@
     sections.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* safety net: anything already on screen that the observer missed */
-  window.setTimeout(function () {
+  /* safety net: reveal anything the observer misses, and never leave content hidden */
+  var sweep = function () {
     reveals.forEach(function (el) {
       if (el.classList.contains('is-in')) return;
       var r = el.getBoundingClientRect();
@@ -123,7 +123,16 @@
       var r = el.getBoundingClientRect();
       if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('is-in');
     });
-  }, 1200);
+  };
+  window.setTimeout(sweep, 1200);
+  window.addEventListener('load', function () { window.setTimeout(sweep, 200); });
+  window.addEventListener('scroll', sweep, { passive: true });
+  /* absolute failsafe: if the observer never worked at all, show everything */
+  window.setTimeout(function () {
+    if (document.querySelector('.reveal.is-in, .section.is-in')) return;
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+    sections.forEach(function (el) { el.classList.add('is-in'); });
+  }, 2000);
 
   /* ---------------- counters ---------------- */
   var counters = [].slice.call(document.querySelectorAll('[data-count]'));

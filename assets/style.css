@@ -95,7 +95,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   display:grid;
   place-items:center;
   transition:transform .85s var(--ease), opacity .55s ease;
+  animation:introAuto .85s var(--ease) .72s forwards;
 }
+@keyframes introAuto{to{transform:translateY(-100%);opacity:0;visibility:hidden}}
 .intro.is-done{
   transform:translateY(-100%);
   opacity:.001;
@@ -510,45 +512,47 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
 .hero__scroll{color:var(--red)}
 
 
-/* ---------- hero entrance ---------- */
+/* ---------- hero entrance (CSS-only: never gated on JS) ---------- */
 
-.hero__title--lines{opacity:1 !important;transform:none !important;transition:none}
+.hero__title--lines{opacity:1;transform:none}
 .hl{display:block;overflow:hidden;padding-block:.02em}
-.hl__in{
-  display:block;
-  transform:translate3d(0,108%,0);
-  opacity:0;
-  transition:transform 1.05s var(--ease), opacity .85s ease;
+.hl__in{display:block;animation:lineUp 1.05s var(--ease) both}
+.hl:nth-child(1) .hl__in{animation-delay:.8s}
+.hl:nth-child(2) .hl__in{animation-delay:.95s}
+@keyframes lineUp{
+  from{transform:translate3d(0,108%,0);opacity:0}
+  to{transform:none;opacity:1}
 }
-.hero__title--lines.is-in .hl:nth-child(1) .hl__in{transform:none;opacity:1;transition-delay:.1s}
-.hero__title--lines.is-in .hl:nth-child(2) .hl__in{transform:none;opacity:1;transition-delay:.26s}
 
+.hero__giant{animation:giantIn 1.4s ease .74s both}
+@keyframes giantIn{from{opacity:0}to{opacity:1}}
 .hero__giant span{display:inline-block;animation:giantDrift 24s ease-in-out infinite alternate;will-change:transform}
 @keyframes giantDrift{
   from{transform:translate3d(-1.6%,0,0)}
   to{transform:translate3d(1.6%,0,0)}
 }
 
-.reveal--clip{
-  opacity:1;
-  transform:none;
-  clip-path:inset(0 0 100% 0);
-  transition:clip-path 1.15s var(--ease);
-  transition-delay:var(--d,0ms);
+.hero .eyebrow{animation:heroUp .85s var(--ease) .78s both}
+.hero__photo{animation:clipReveal 1.2s var(--ease) .85s both}
+.hero__photo img{animation:photoSettle 1.7s var(--ease) .85s both}
+.hero__lede{animation:heroUp .9s var(--ease) 1.15s both}
+.hero__actions{animation:heroUp .9s var(--ease) 1.22s both}
+.hero__meta{animation:heroUp .9s var(--ease) 1.3s both}
+.stats .stat:nth-child(1){animation:heroUp .8s var(--ease) 1.12s both}
+.stats .stat:nth-child(2){animation:heroUp .8s var(--ease) 1.2s both}
+.stats .stat:nth-child(3){animation:heroUp .8s var(--ease) 1.28s both}
+.stats .stat:nth-child(4){animation:heroUp .8s var(--ease) 1.36s both}
+@keyframes heroUp{
+  from{opacity:0;transform:translate3d(0,22px,0)}
+  to{opacity:1;transform:none}
 }
-.reveal--clip.is-in{clip-path:inset(0 0 0 0)}
-.reveal--clip img{
-  transform:scale(1.09);
-  transition:transform 1.6s var(--ease);
-  transition-delay:var(--d,0ms);
+@keyframes clipReveal{
+  from{clip-path:inset(0 0 100% 0)}
+  to{clip-path:inset(0 0 0 0)}
 }
-.reveal--clip.is-in img{transform:none}
-
-@media (prefers-reduced-motion:reduce){
-  .hl__in{transform:none !important;opacity:1 !important;transition:none !important}
-  .reveal--clip{clip-path:none !important;transition:none !important}
-  .reveal--clip img{transform:none !important;transition:none !important}
-  .hero__giant span{animation:none !important}
+@keyframes photoSettle{
+  from{transform:scale(1.09)}
+  to{transform:none}
 }
 
 /* ---------- marquee ---------- */
@@ -726,7 +730,7 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
   margin:.2rem 0 0;
   min-width:0;
   align-self:start;
-  border:1px solid var(--line);
+  border:1px solid rgba(255,255,255,.16);
   border-radius:3px;
   overflow:hidden;
   background:#0b0b0d;
@@ -739,11 +743,11 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
   aspect-ratio:16/10;
   object-fit:cover;
   object-position:50% 30%;
-  filter:brightness(.9) saturate(.95) contrast(1.02);
-  transition:transform .6s var(--ease), filter .4s ease;
+  opacity:1;
+  transition:transform .6s var(--ease);
 }
 .project__link:hover .project__shot img,
-.project__link:focus-visible .project__shot img{transform:scale(1.035);filter:brightness(1) saturate(1)}
+.project__link:focus-visible .project__shot img{transform:scale(1.035)}
 
 .feature__media{
   grid-column:1 / -1;
@@ -870,25 +874,27 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
   grid-row:1;
   justify-self:end;
   width:19rem;
-  border:1px solid var(--line);
+  border:1px solid rgba(255,255,255,.2);
   border-radius:3px;
   overflow:hidden;
-  background:#0b0b0d;
+  background:#f4f1ea;
+  padding:.4rem;
   line-height:0;
+  box-shadow:0 12px 34px rgba(0,0,0,.45);
   transition:border-color .3s ease;
 }
 .award__shot img{
   display:block;
   width:100%;
   height:auto;
-  aspect-ratio:4/3;
-  object-fit:cover;
+  aspect-ratio:auto;
+  object-fit:contain;
   object-position:50% 50%;
-  filter:brightness(.82) saturate(.85) contrast(1.02);
-  transition:filter .35s ease, transform .6s var(--ease);
+  opacity:1;
+  transition:transform .6s var(--ease);
 }
-.award__shot:hover,.award__shot:focus-visible{border-color:rgba(230,57,43,.55)}
-.award__shot:hover img,.award__shot:focus-visible img{filter:brightness(1) saturate(1);transform:scale(1.03)}
+.award__shot:hover,.award__shot:focus-visible{border-color:rgba(230,57,43,.6)}
+.award__shot:hover img,.award__shot:focus-visible img{transform:scale(1.02)}
 .award__type{
   display:inline-block;
   font-size:.48rem;
@@ -1206,7 +1212,7 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
 .reveal[data-parallax]{transform:none}
 .reveal[data-parallax].is-in{opacity:1}
 
-.no-js .reveal,.no-js .reveal--mask,.no-js .reveal--scale{opacity:1;transform:none;clip-path:none}
+.no-js .reveal,.no-js .reveal--mask,.no-js .reveal--scale{opacity:1;transform:none;clip-path:none;-webkit-mask-image:none;mask-image:none;-webkit-mask-position:0 0;mask-position:0 0}
 
 /* ---------- responsive ---------- */
 
@@ -1283,8 +1289,9 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .reveal,.reveal--mask,.reveal--scale{opacity:1;transform:none;clip-path:none;transition:none}
+  .hl__in,.hero__photo,.hero__photo img,.hero__giant,.hero .eyebrow,.hero__lede,.hero__actions,.hero__meta,.stats .stat{opacity:1;transform:none;clip-path:none;animation:none !important}
   .marquee__track,.card__track,.portrait__scan{animation:none}
   .intro{display:none}
   [data-parallax]{transform:none !important}
-  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  *{animation-duration:.001ms !important;animation-delay:0s !important;transition-duration:.001ms !important;transition-delay:0s !important}
 }
