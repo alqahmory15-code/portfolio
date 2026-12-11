@@ -10,12 +10,14 @@
 
   /* ---------------- intro ---------------- */
   var intro = document.getElementById('intro');
+  var heroStart = 0;
   if (intro) {
     var kill = function () { intro.classList.add('is-done'); };
     if (reduce) { intro.parentNode.removeChild(intro); intro = null; }
     else {
-      window.setTimeout(kill, 900);
-      window.setTimeout(function () { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); intro = null; }, 2200);
+      heroStart = 720;
+      window.setTimeout(kill, heroStart);
+      window.setTimeout(function () { if (intro && intro.parentNode) intro.parentNode.removeChild(intro); intro = null; }, 1900);
     }
   }
 
@@ -72,6 +74,19 @@
   });
 
   var sections = [].slice.call(document.querySelectorAll('.section'));
+
+  /* the hero entrance waits for the intro curtain to lift, so the motion is seen */
+  var heroQueue = [];
+  if (heroStart) {
+    reveals = reveals.filter(function (el) {
+      if (!el.closest('.hero')) return true;
+      heroQueue.push(el);
+      return false;
+    });
+    window.setTimeout(function () {
+      heroQueue.forEach(function (el) { el.classList.add('is-in'); });
+    }, heroStart);
+  }
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {

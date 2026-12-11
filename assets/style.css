@@ -509,6 +509,48 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
 .hero__rule{flex:1;height:1px;background:var(--line)}
 .hero__scroll{color:var(--red)}
 
+
+/* ---------- hero entrance ---------- */
+
+.hero__title--lines{opacity:1 !important;transform:none !important;transition:none}
+.hl{display:block;overflow:hidden;padding-block:.02em}
+.hl__in{
+  display:block;
+  transform:translate3d(0,108%,0);
+  opacity:0;
+  transition:transform 1.05s var(--ease), opacity .85s ease;
+}
+.hero__title--lines.is-in .hl:nth-child(1) .hl__in{transform:none;opacity:1;transition-delay:.1s}
+.hero__title--lines.is-in .hl:nth-child(2) .hl__in{transform:none;opacity:1;transition-delay:.26s}
+
+.hero__giant span{display:inline-block;animation:giantDrift 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes giantDrift{
+  from{transform:translate3d(-1.6%,0,0)}
+  to{transform:translate3d(1.6%,0,0)}
+}
+
+.reveal--clip{
+  opacity:1;
+  transform:none;
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path 1.15s var(--ease);
+  transition-delay:var(--d,0ms);
+}
+.reveal--clip.is-in{clip-path:inset(0 0 0 0)}
+.reveal--clip img{
+  transform:scale(1.09);
+  transition:transform 1.6s var(--ease);
+  transition-delay:var(--d,0ms);
+}
+.reveal--clip.is-in img{transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .hl__in{transform:none !important;opacity:1 !important;transition:none !important}
+  .reveal--clip{clip-path:none !important;transition:none !important}
+  .reveal--clip img{transform:none !important;transition:none !important}
+  .hero__giant span{animation:none !important}
+}
+
 /* ---------- marquee ---------- */
 
 .marquee{
@@ -653,8 +695,8 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
 .project__link{
   position:relative;
   display:grid;
-  grid-template-columns:4rem minmax(0,1fr) 15rem auto;
-  gap:clamp(1rem,2.4vw,2rem);
+  grid-template-columns:4rem minmax(0,1fr) minmax(0,26rem) auto;
+  gap:clamp(1rem,2.2vw,2rem);
   align-items:start;
   padding:clamp(1.8rem,3.4vw,2.8rem) clamp(.5rem,1.5vw,1.5rem);
   transition:background .35s ease;
@@ -811,8 +853,8 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
 .awards{border-top:1px solid var(--line)}
 .award{
   display:grid;
-  grid-template-columns:2.2rem minmax(0,1fr) 9.5rem;
-  gap:.5rem 1.4rem;
+  grid-template-columns:2.2rem minmax(0,1fr) 19rem;
+  gap:.5rem 1.6rem;
   align-items:start;
   padding:1.6rem 0;
   border-bottom:1px solid var(--line);
@@ -827,7 +869,7 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
   grid-column:3;
   grid-row:1;
   justify-self:end;
-  width:9.5rem;
+  width:19rem;
   border:1px solid var(--line);
   border-radius:3px;
   overflow:hidden;
@@ -1170,7 +1212,7 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
 
 @media (max-width:1180px){
   .hero__inner{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
-  .project__link{grid-template-columns:3rem minmax(0,1fr) 12rem auto;gap:1.2rem}
+  .project__link{grid-template-columns:3rem minmax(0,1fr) minmax(0,17rem) auto;gap:1.2rem}
   .stats{
     grid-column:1 / -1;
     flex-direction:row;
@@ -1203,7 +1245,7 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
   .hero__foot{margin-top:2.4rem}
   .section{padding-block:clamp(3.5rem,10vw,5rem)}
   .project__link{grid-template-columns:2.2rem minmax(0,1fr);gap:1rem;padding-inline:0}
-  .project__shot{grid-column:2;max-width:26rem;margin-top:.9rem}
+  .project__shot{grid-column:2;grid-row:auto;max-width:none;width:100%;margin-top:1rem}
   .project__go{grid-column:2;padding-top:0;margin-top:.4rem}
   .feature{grid-template-columns:minmax(0,1fr)}
   .feature__specs{max-width:32rem}
@@ -1224,7 +1266,7 @@ body.menu-open .burger span:last-child{transform:translateY(.2rem) rotate(-45deg
   .award{grid-template-columns:1.6rem minmax(0,1fr);row-gap:.55rem}
   .award__idx{grid-column:1;grid-row:1}
   .award__body{grid-column:2;grid-row:1}
-  .award__shot{grid-column:2;grid-row:2;justify-self:start;width:100%;max-width:16rem;margin-top:.9rem}
+  .award__shot{grid-column:2;grid-row:2;justify-self:start;width:100%;max-width:none;margin-top:.9rem}
   .award__year{grid-column:2;grid-row:3;justify-self:start;text-align:left;margin-top:.2rem}
   .award__link{grid-column:2;grid-row:4;justify-self:start;text-align:left;margin-top:0}
   .award--plain .award__year{grid-row:2}
