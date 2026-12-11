@@ -30,6 +30,7 @@
 
 <div class="cur" id="cur" aria-hidden="true"><span class="cur__ring"></span><span class="cur__dot"></span></div>
 <div class="peek" id="peek" aria-hidden="true">
+  <img class="peek__img" id="peekImg" alt="" width="640" height="400">
   <span class="peek__num mono" id="peekNum">01</span>
   <span class="peek__name" id="peekName">Termo</span>
   <span class="peek__meta mono" id="peekMeta">Android · Java</span>
@@ -82,6 +83,11 @@
         <p class="hero__meta mono reveal" data-delay="400"><span class="dot"></span>Cairo, Egypt — first year, 2026</p>
       </div>
 
+      <figure class="hero__photo bg__photo reveal reveal--scale" data-delay="200" data-parallax="0.04">
+        <img src="assets/img/about.jpg" alt="Mohamed Hamdy outside at night in Cairo" width="1030" height="1490">
+        <figcaption class="mono">Cairo, EG · 2026</figcaption>
+      </figure>
+
       <aside class="stats" aria-label="At a glance">
         <div class="stat reveal" data-delay="420"><span class="stat__num" data-count="4" data-pad="2">04</span><span class="stat__label mono">Projects built</span></div>
         <div class="stat reveal" data-delay="480"><span class="stat__num" data-count="3" data-pad="2">03</span><span class="stat__label mono">Certificates</span></div>
@@ -120,6 +126,10 @@
         <p class="feature__note">Built from my own idea, end to end: data, screens, and the APK.</p>
         <ul class="chips"><li>Java</li><li>Android</li><li>Text-to-speech</li><li>Offline</li><li>Single-file web build</li></ul>
       </div>
+      <div class="feature__media" aria-hidden="true">
+        <span class="mono ph__label">Termo · app screens</span>
+        <span class="mono ph__note">Screenshots on the way</span>
+      </div>
       <ul class="feature__specs">
         <li><span class="spec__num">5</span><span class="spec__label mono">Faculties covered</span></li>
         <li><span class="spec__num">1,250</span><span class="spec__label mono">Terms with Arabic meanings</span></li>
@@ -131,7 +141,7 @@
     <ol class="projects">
       <li class="project reveal" data-delay="60">
         <a class="project__link" href="https://github.com/alqahmory15-code/VEINSENSE" target="_blank" rel="noopener"
-           data-peek-name="VeinSense" data-peek-num="02" data-peek-meta="Arduino · C++ · 2026">
+           data-peek-img="assets/img/work-veinsense.jpg" data-peek-name="VeinSense" data-peek-num="02" data-peek-meta="Arduino · C++ · 2026">
           <span class="project__num mono">02</span>
           <div class="project__body">
             <h3 class="project__name">VeinSense</h3>
@@ -139,13 +149,16 @@
             <p class="project__desc">A silicone hand on a foam arm with three marked injection sites and an Arduino inside. Needle in the right spot and the green LED lights up; a wrong spot fires a red LED and a buzzer. Every attempt is counted and logged. Built for nursing students who otherwise practise on each other or on models that give no feedback.</p>
             <ul class="chips"><li>C++</li><li>Arduino</li><li>Sensors</li><li>Health tech</li></ul>
           </div>
+          <figure class="project__shot">
+            <img src="assets/img/work-veinsense.jpg" alt="VeinSense deck cover: the gloved prototype hand on a foam arm, injection sites marked" width="1200" height="744">
+          </figure>
           <span class="project__go">View code<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
       </li>
 
       <li class="project reveal" data-delay="120">
         <a class="project__link" href="https://github.com/alqahmory15-code/DIGITAL-GHOST" target="_blank" rel="noopener"
-           data-peek-name="Digital Ghost" data-peek-num="03" data-peek-meta="C++ · Behaviour model · 2026">
+           data-peek-img="assets/img/work-ghost.jpg" data-peek-name="Digital Ghost" data-peek-num="03" data-peek-meta="C++ · Behaviour model · 2026">
           <span class="project__num mono">03</span>
           <div class="project__body">
             <h3 class="project__name">Digital Ghost</h3>
@@ -153,13 +166,16 @@
             <p class="project__desc">A “digital copy” that learns a profile from your answers to decision scenarios, then predicts your next choice with a confidence level and updates as it learns. Softmax scoring, log-loss updates and state saved between runs in the C++ console version; a single-file offline web app with an exhibition mode for visitors (ten questions, five predictions, a match score) for the faculty exhibition.</p>
             <ul class="chips"><li>C++</li><li>JavaScript</li><li>Softmax</li><li>Log-loss</li><li>Console</li></ul>
           </div>
+          <figure class="project__shot">
+            <img src="assets/img/work-ghost.jpg" alt="DIGITAL GHOST console: the challenge screen predicting a choice with 33.3% confidence" width="1200" height="1038">
+          </figure>
           <span class="project__go">View code<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
       </li>
 
       <li class="project reveal" data-delay="180">
         <a class="project__link" href="https://github.com/alqahmory15-code/TERMTRAINER" target="_blank" rel="noopener"
-           data-peek-name="TermTrainer" data-peek-num="04" data-peek-meta="C++ · 30 terms · 2026">
+           data-peek-img="assets/img/work-termtrainer.jpg" data-peek-name="TermTrainer" data-peek-num="04" data-peek-meta="C++ · 30 terms · 2026">
           <span class="project__num mono">04</span>
           <div class="project__body">
             <h3 class="project__name">TermTrainer</h3>
@@ -167,6 +183,9 @@
             <p class="project__desc">A student can know every term in Arabic and still freeze when the paper is in English. TermTrainer asks for the definition in English and counts your misses, so the terms you keep getting wrong come back first. Thirty terms from Storage, Networks and Programming; C++ standard library only; progress saved between runs.</p>
             <ul class="chips"><li>C++</li><li>Standard library</li><li>File I/O</li><li>30 terms</li></ul>
           </div>
+          <figure class="project__shot">
+            <img src="assets/img/work-termtrainer.jpg" alt="TermTrainer console: practice questions marked RIGHT with the definitions" width="1200" height="828">
+          </figure>
           <span class="project__go">View code<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
         </a>
       </li>

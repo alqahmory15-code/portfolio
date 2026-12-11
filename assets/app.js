@@ -147,6 +147,7 @@
   var peekNum = document.getElementById('peekNum');
   var peekName = document.getElementById('peekName');
   var peekMeta = document.getElementById('peekMeta');
+  var peekImg = document.getElementById('peekImg');
 
   if (cur && finePointer && !reduce) {
     var mx = window.innerWidth / 2, my = window.innerHeight / 2;
@@ -189,6 +190,11 @@
         peekNum.textContent = link.getAttribute('data-peek-num') || '';
         peekName.textContent = link.getAttribute('data-peek-name') || '';
         peekMeta.textContent = link.getAttribute('data-peek-meta') || '';
+        if (peekImg) {
+          var src = link.getAttribute('data-peek-img');
+          if (src) { peekImg.src = src; peekImg.style.display = 'block'; }
+          else { peekImg.removeAttribute('src'); peekImg.style.display = 'none'; }
+        }
         peek.classList.add('is-on');
       });
       link.addEventListener('pointerleave', function () {
